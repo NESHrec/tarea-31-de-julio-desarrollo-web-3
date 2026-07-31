@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Plataforma cinematografica resiliente con ESM, Promise.allSettled y cache privada por clausura."
+  >
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="icon" href="data:,">
+  <title>CineVerse | Plataforma cinematografica resiliente</title>
+  <link rel="stylesheet" href="css/styles.css?v=20260731">
+</head>
+
+<body>
+  <header class="hero">
+    <nav class="navbar" aria-label="Navegacion principal">
+      <a class="brand" href="#catalogo" aria-label="Ir al catalogo">
+        <span class="brand__icon" aria-hidden="true">▶</span>
+        <span>CineVerse</span>
+      </a>
+
+      <div class="navbar__actions">
+        <button id="toggle-reviews-failure" class="api-settings-button" type="button">
+          Fallar reseñas
+        </button>
+        <button id="toggle-ads-failure" class="api-settings-button" type="button">
+          Fallar anuncios
+        </button>
+        <button id="refresh-dashboard" class="api-settings-button" type="button">
+          Recargar servicios
+        </button>
+      </div>
+    </nav>
+
+    <div class="hero__content">
+      <p class="eyebrow">Tarea 3 · Resiliencia asíncrona</p>
+      <h1>Plataforma Cinematografica Asincrona Resiliente</h1>
+      <p>
+        Esta versión separa la app en módulos ESM, orquesta tres servicios ficticios en
+        paralelo con <strong>Promise.allSettled</strong> y mantiene visible el catálogo aunque
+        reseñas o anuncios fallen de forma simulada.
+      </p>
+
+      <div class="hero__chips" aria-label="Caracteristicas principales">
+        <span>ESM</span>
+        <span>Promise.allSettled</span>
+        <span>Clausura privada</span>
+        <span>Fallback graceful</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section id="catalogo" class="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Catalogo principal</p>
+          <h2 id="catalog-title">Peliculas destacadas</h2>
+        </div>
+
+        <div id="cache-badge" class="status-pill" aria-live="polite">
+          Cache inactivo
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <form id="search-form" class="search-form" role="search">
+          <label class="sr-only" for="search-input">Buscar una pelicula por titulo</label>
+          <input
+            id="search-input"
+            name="query"
+            type="search"
+            placeholder="Escribe para filtrar en vivo con imagenes o Enter para buscar"
+            autocomplete="off"
+          >
+          <div id="search-suggestions" class="search-suggestions" hidden></div>
+        </form>
+
+        <label class="filter-field" for="genre-filter">
+          <span>Genero</span>
+          <select id="genre-filter">
+            <option value="Todos">Todos</option>
+            <option value="Accion">Accion</option>
+            <option value="Aventura">Aventura</option>
+            <option value="Ciencia ficcion">Ciencia ficcion</option>
+            <option value="Comedia">Comedia</option>
+            <option value="Drama">Drama</option>
+            <option value="Fantasia">Fantasia</option>
+            <option value="Misterio">Misterio</option>
+            <option value="Suspenso">Suspenso</option>
+            <option value="Terror">Terror</option>
+          </select>
+        </label>
+
+        <button id="repeat-genre" class="secondary-button" type="button">
+          Reaplicar genero
+        </button>
+
+        <button id="clear-search" class="secondary-button" type="button">
+          Limpiar
+        </button>
+      </div>
+
+      <p id="status-message" class="status-message" aria-live="polite">
+        Preparando la plataforma cinematografica...
+      </p>
+
+      <div
+        id="loading-spinner"
+        class="loader"
+        role="status"
+        aria-label="Cargando catalogo"
+      >
+        <span class="loader__spinner" aria-hidden="true"></span>
+        <p id="spinner-message">Consultando los servicios cinematograficos...</p>
+      </div>
+
+      <div class="service-panels" aria-label="Estado de servicios secundarios">
+        <article id="catalog-panel" class="service-card"></article>
+        <article id="reviews-panel" class="service-card"></article>
+        <article id="ads-panel" class="service-card"></article>
+      </div>
+
+      <div
+        id="movie-grid"
+        class="movie-grid"
+        aria-live="polite"
+        aria-busy="true"
+      ></div>
+    </section>
+
+    <section class="liked-movies" aria-labelledby="liked-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Seleccion personal</p>
+          <h2 id="liked-title">Me gustan estas peliculas</h2>
+        </div>
+
+        <div id="liked-count" class="status-pill" aria-live="polite">
+          0 peliculas
+        </div>
+      </div>
+
+      <div id="liked-grid" class="movie-grid liked-grid" aria-live="polite">
+        <p class="empty-state">Todavia no agregaste peliculas a esta seccion.</p>
+      </div>
+    </section>
+
+    <section class="concepts" aria-labelledby="concepts-title">
+      <p class="eyebrow">Lo que demuestra la tarea</p>
+      <h2 id="concepts-title">Arquitectura y resiliencia</h2>
+
+      <div class="concepts__grid">
+        <article>
+          <span>01</span>
+          <h3>ESM real</h3>
+          <p>La entrada se divide en modulos con import y export para mantener la logica limpia.</p>
+        </article>
+
+        <article>
+          <span>02</span>
+          <h3>Promise.allSettled</h3>
+          <p>Catalogo, reseñas y anuncios se resuelven en paralelo sin romper la UI principal.</p>
+        </article>
+
+        <article>
+          <span>03</span>
+          <h3>Clausura privada</h3>
+          <p>El filtro por genero usa un cache en memoria encerrado dentro de una clausura.</p>
+        </article>
+
+        <article>
+          <span>04</span>
+          <h3>Demo controlada</h3>
+          <p>Los botones superiores fuerzan fallos secundarios para grabar el screencast con evidencia.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="movie-dialog" class="movie-dialog">
+    <button
+      id="close-dialog"
+      class="dialog-close"
+      type="button"
+      aria-label="Cerrar detalles"
+    >
+      ×
+    </button>
+
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p>
+      Laboratorio 3 de Desarrollo Web. La interfaz esta pensada para mostrar resiliencia
+      ante fallos secundarios sin interrumpir el catalogo principal.
+    </p>
+  </footer>
+
+  <script src="js/boot.js?v=20260801" defer></script>
+</body>
+</html>

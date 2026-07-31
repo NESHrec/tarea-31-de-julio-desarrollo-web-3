@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="620" viewBox="0 0 420 620">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a35"/>
+      <stop offset="1" stop-color="#351a2f"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+  </defs>
+  <rect width="420" height="620" fill="url(#bg)"/>
+  <circle cx="80" cy="90" r="130" fill="rgba(255,255,255,.11)" filter="url(#blur)"/>
+  
+        <path d="M0 500 L120 300 L205 420 L300 220 L420 500 Z" fill="rgba(0,0,0,.3)"/>
+        <path d="M0 540 L150 390 L240 500 L340 350 L420 470 L420 650 L0 650 Z" fill="rgba(255,255,255,.08)"/>
+        <circle cx="320" cy="145" r="64" fill="rgba(255,255,255,.2)"/>
+        
+  <rect y="440" width="420" height="180" fill="url(#fade)" opacity=".75"/>
+  <text x="34" y="512" fill="white" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="34">Noche de</text>
+  <text x="36" y="549" fill="rgba(255,255,255,.72)" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="3">TITANES</text>
+  <text x="36" y="585" fill="rgba(255,255,255,.55)" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2">CINEVERSE ORIGINAL</text>
+</svg>
